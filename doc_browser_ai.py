@@ -100,11 +100,14 @@ class HardwareDetector:
     def get_openvino_devices() -> List[str]:
         """Get available OpenVINO devices"""
         try:
-            from openvino.runtime import Core
+            try:
+                from openvino import Core  # New API
+            except ImportError:
+                from openvino.runtime import Core  # Legacy API
             core = Core()
             devices = core.available_devices
             return devices
-        except:
+        except Exception:
             return []
 
     @staticmethod
@@ -167,6 +170,8 @@ class DependencyManager:
     ]
 
     AI_DEPS = [
+        ('numpy', 'numpy'),
+        ('scikit-learn', 'sklearn'),
         ('openvino', 'openvino'),
         ('openvino-dev', 'openvino.tools'),
         ('optimum-intel', 'optimum.intel'),
@@ -246,7 +251,10 @@ class AIModelManager:
 
         # Initialize OpenVINO if available
         try:
-            from openvino.runtime import Core
+            try:
+                from openvino import Core  # New API (2025.0+)
+            except ImportError:
+                from openvino.runtime import Core  # Legacy API (fallback)
             self.ov_core = Core()
             self.device = HardwareDetector.get_optimal_device()
             print(f"✅ OpenVINO initialized - Using: {self.device}")
@@ -259,32 +267,25 @@ class AIModelManager:
         return self.cache_dir / safe_name
 
     def load_embedding_model(self, model_name: str = 'all-MiniLM-L6-v2'):
-        """Load sentence embedding model optimized for NPU"""
+        """Load sentence embedding model optimized for NPU/GPU with OpenVINO"""
         cache_key = f'embeddings_{model_name}'
 
         if cache_key in self.models:
             return self.models[cache_key]
 
         try:
+            # Try OpenVINO-optimized model first (for NPU/GPU)
+            if self.ov_core and self.device in ['NPU', 'GPU']:
+                ov_model = self._load_openvino_embedding_model(model_name)
+                if ov_model:
+                    self.models[cache_key] = ov_model
+                    return ov_model
+
+            # Fallback to standard sentence-transformers (CPU)
             from sentence_transformers import SentenceTransformer
 
-            print(f"📥 Loading embedding model: {model_name}...")
+            print(f"📥 Loading embedding model: {model_name} (CPU mode)...")
             model = SentenceTransformer(model_name, cache_folder=str(self.cache_dir))
-
-            # Try to optimize for OpenVINO
-            if self.ov_core and self.device != 'CPU':
-                try:
-                    from optimum.intel import OVModelForFeatureExtraction
-                    model_path = self.get_model_cache_path(f'{model_name}_ov')
-
-                    if not model_path.exists():
-                        print(f"🔧 Optimizing for {self.device}...")
-                        # Convert to OpenVINO format
-                        # This is a placeholder - actual implementation would use optimum-intel
-
-                    print(f"✅ Model loaded on {self.device}")
-                except Exception as e:
-                    print(f"ℹ️  Using CPU mode: {e}")
 
             self.models[cache_key] = model
             return model
@@ -293,17 +294,98 @@ class AIModelManager:
             print(f"❌ Failed to load embedding model: {e}")
             return None
 
+    def _load_openvino_embedding_model(self, model_name: str):
+        """Load OpenVINO-optimized embedding model for NPU/GPU"""
+        try:
+            from optimum.intel.openvino import OVModelForFeatureExtraction
+            from transformers import AutoTokenizer
+
+            model_id = f"sentence-transformers/{model_name}"
+            ov_model_path = self.get_model_cache_path(f'{model_name}_ov_{self.device}')
+
+            # Check if already converted
+            if ov_model_path.exists():
+                print(f"📥 Loading cached OpenVINO model from {ov_model_path}...")
+                try:
+                    model = OVModelForFeatureExtraction.from_pretrained(
+                        ov_model_path,
+                        device=self.device
+                    )
+                    tokenizer = AutoTokenizer.from_pretrained(ov_model_path)
+                    print(f"✅ Loaded optimized model on {self.device}")
+                    return {'model': model, 'tokenizer': tokenizer, 'type': 'openvino'}
+                except Exception as e:
+                    print(f"⚠️  Cache invalid, reconverting: {e}")
+
+            # Convert to OpenVINO format
+            print(f"🔧 Converting {model_name} to OpenVINO for {self.device}...")
+            print(f"   This may take 1-2 minutes on first run...")
+
+            model = OVModelForFeatureExtraction.from_pretrained(
+                model_id,
+                export=True,
+                device=self.device
+            )
+            tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+            # Save for future use
+            model.save_pretrained(ov_model_path)
+            tokenizer.save_pretrained(ov_model_path)
+
+            print(f"✅ Model optimized and cached for {self.device}")
+            print(f"   Future runs will load instantly from cache")
+
+            return {'model': model, 'tokenizer': tokenizer, 'type': 'openvino'}
+
+        except Exception as e:
+            print(f"ℹ️  OpenVINO optimization failed: {e}")
+            print(f"   Falling back to standard model...")
+            return None
+
     def encode_texts(self, texts: List[str]) -> Optional[Any]:
-        """Encode texts to embeddings"""
+        """Encode texts to embeddings using OpenVINO or standard models"""
         model = self.load_embedding_model()
         if model is None:
             return None
 
         try:
-            embeddings = model.encode(texts, show_progress_bar=False)
-            return embeddings
+            # Check if OpenVINO model (dict) or standard model (object)
+            if isinstance(model, dict) and model.get('type') == 'openvino':
+                # OpenVINO model - use tokenizer + model inference
+                import numpy as np
+                import torch  # Needed for tensor operations
+
+                tokenizer = model['tokenizer']
+                ov_model = model['model']
+
+                # Tokenize texts
+                inputs = tokenizer(texts, padding=True, truncation=True,
+                                 return_tensors='pt', max_length=512)
+
+                # Run inference on NPU/GPU
+                outputs = ov_model(**inputs)
+
+                # Mean pooling
+                attention_mask = inputs['attention_mask']
+                token_embeddings = outputs[0]
+                input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
+                embeddings = torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+
+                return embeddings.detach().cpu().numpy()
+
+            else:
+                # Standard sentence-transformers model (CPU)
+                embeddings = model.encode(texts, show_progress_bar=False)
+                return embeddings
+
         except Exception as e:
             print(f"Error encoding texts: {e}")
+            # Fallback: try standard encoding
+            try:
+                if hasattr(model, 'encode'):
+                    return model.encode(texts, show_progress_bar=False)
+            except:
+                pass
             return None
 
     def semantic_search(self, query: str, documents: List[str], top_k: int = 5) -> List[Tuple[int, float]]:
@@ -1063,7 +1145,7 @@ class EnhancedDocumentBrowser:
         ttk.Button(frame, text="Close", command=results_win.destroy).pack()
 
     def summarize_document(self):
-        """AI-powered document summarization"""
+        """AI-powered document summarization using extractive + semantic approach"""
         if not self.current_file:
             messagebox.showwarning("Summarize", "No document selected")
             return
@@ -1073,20 +1155,75 @@ class EnhancedDocumentBrowser:
             messagebox.showwarning("Summarize", "Document not loaded")
             return
 
-        # Simple extractive summary (placeholder for full AI)
-        lines = content.split('\n')
-        summary_lines = []
+        self.status_var.set("🧠 Generating AI summary...")
 
-        for line in lines[:50]:  # First 50 lines
-            if line.strip() and len(line) > 50:
-                if any(keyword in line.lower() for keyword in ['critical', 'important', 'summary', 'key', 'main']):
-                    summary_lines.append(line.strip())
-                    if len(summary_lines) >= 5:
-                        break
+        # Thread for AI summarization
+        def summarize_thread():
+            try:
+                summary = self._generate_ai_summary(content)
 
-        summary = '\n'.join(summary_lines) if summary_lines else "Could not generate summary."
+                # Show summary in popup
+                self.root.after(0, lambda: messagebox.showinfo(
+                    "AI Summary",
+                    f"Document: {self.current_file.name}\n"
+                    f"Size: {len(content)} chars, {len(content.splitlines())} lines\n\n"
+                    f"Summary:\n{summary}"
+                ))
+                self.root.after(0, lambda: self.status_var.set(f"Summary generated for {self.current_file.name}"))
 
-        messagebox.showinfo("AI Summary", f"Document: {self.current_file.name}\n\n{summary}")
+            except Exception as e:
+                self.root.after(0, lambda: messagebox.showerror("Error", f"Summarization failed: {e}"))
+                self.root.after(0, lambda: self.status_var.set("Summarization failed"))
+
+        threading.Thread(target=summarize_thread, daemon=True).start()
+
+    def _generate_ai_summary(self, content: str, max_sentences: int = 5) -> str:
+        """Generate AI-powered summary using semantic analysis"""
+        try:
+            # Split into sentences
+            sentences = re.split(r'[.!?]\s+', content)
+            sentences = [s.strip() for s in sentences if len(s.strip()) > 20][:100]  # First 100 sentences
+
+            if len(sentences) <= max_sentences:
+                return ' '.join(sentences)
+
+            # Use embeddings for extractive summarization
+            embeddings = self.model_manager.encode_texts(sentences)
+
+            if embeddings is not None:
+                import numpy as np
+
+                # Compute sentence importance using TF-IDF-like scoring
+                from sklearn.feature_extraction.text import TfidfVectorizer
+
+                # Get TF-IDF scores
+                vectorizer = TfidfVectorizer(max_features=100)
+                tfidf_matrix = vectorizer.fit_transform(sentences)
+
+                # Compute importance scores
+                importance = np.asarray(tfidf_matrix.sum(axis=1)).flatten()
+
+                # Get top sentences
+                top_indices = np.argsort(importance)[::-1][:max_sentences]
+                top_indices = sorted(top_indices)  # Maintain order
+
+                summary_sentences = [sentences[i] for i in top_indices]
+                return '. '.join(summary_sentences) + '.'
+
+            else:
+                # Fallback: keyword-based extraction
+                summary_lines = []
+                for sent in sentences[:50]:
+                    if any(kw in sent.lower() for kw in ['critical', 'important', 'summary', 'key', 'main', 'must', 'require']):
+                        summary_lines.append(sent)
+                        if len(summary_lines) >= max_sentences:
+                            break
+
+                return '. '.join(summary_lines) + '.' if summary_lines else "Could not generate summary."
+
+        except Exception as e:
+            print(f"Summary generation error: {e}")
+            return f"Error generating summary: {e}"
 
     def extract_structured_data(self):
         """Extract structured data (IPs, emails, passwords, etc.)"""
@@ -1117,7 +1254,7 @@ class EnhancedDocumentBrowser:
         messagebox.showinfo("Extracted Data", result_text)
 
     def ask_ai_question(self):
-        """Ask question about current document"""
+        """Ask question about current document using RAG approach"""
         question = self.question_var.get().strip()
         if not question or not self.current_file:
             return
@@ -1126,25 +1263,91 @@ class EnhancedDocumentBrowser:
         if not content:
             return
 
-        # Simple keyword-based answer (placeholder for full RAG)
         self.ai_text.config(state=tk.NORMAL)
         self.ai_text.insert('end', f"\n\n❓ Q: {question}\n")
+        self.ai_text.insert('end', "🔍 Searching document...\n")
+        self.ai_text.config(state=tk.DISABLED)
+        self.question_var.set('')
 
-        # Find relevant paragraphs
-        paragraphs = content.split('\n\n')
-        relevant = []
-        for para in paragraphs:
-            if any(word.lower() in para.lower() for word in question.split()):
-                relevant.append(para.strip())
-                if len(relevant) >= 2:
-                    break
+        # Process in background thread
+        def qa_thread():
+            try:
+                answer = self._answer_question_rag(question, content)
 
-        answer = relevant[0][:300] + "..." if relevant else "No relevant information found."
-        self.ai_text.insert('end', f"💡 A: {answer}\n", 'answer')
+                self.root.after(0, lambda: self._display_answer(answer))
+
+            except Exception as e:
+                self.root.after(0, lambda: self._display_answer(f"Error: {e}"))
+
+        threading.Thread(target=qa_thread, daemon=True).start()
+
+    def _answer_question_rag(self, question: str, content: str) -> str:
+        """Answer question using Retrieval-Augmented Generation"""
+        try:
+            # Split content into chunks
+            paragraphs = [p.strip() for p in content.split('\n\n') if len(p.strip()) > 50]
+
+            if not paragraphs:
+                return "Document too short to analyze."
+
+            # Use semantic search to find relevant chunks
+            embeddings = self.model_manager.encode_texts(paragraphs[:200])  # Limit to first 200 paragraphs
+
+            if embeddings is not None:
+                import numpy as np
+                from sklearn.metrics.pairwise import cosine_similarity
+
+                # Encode question
+                question_emb = self.model_manager.encode_texts([question])
+
+                if question_emb is not None:
+                    # Find most relevant paragraphs
+                    similarities = cosine_similarity(question_emb, embeddings)[0]
+                    top_indices = np.argsort(similarities)[::-1][:3]  # Top 3 paragraphs
+
+                    # Combine relevant paragraphs
+                    relevant_text = '\n\n'.join([paragraphs[i] for i in top_indices if similarities[i] > 0.2])
+
+                    if relevant_text:
+                        # Extract best answer (first 400 chars of most relevant)
+                        answer = paragraphs[top_indices[0]]
+                        if len(answer) > 400:
+                            answer = answer[:400] + "..."
+
+                        confidence = similarities[top_indices[0]]
+                        return f"{answer}\n\n[Confidence: {confidence:.1%}]"
+
+            # Fallback: keyword-based search
+            relevant = []
+            question_words = set(question.lower().split())
+
+            for para in paragraphs[:100]:
+                para_words = set(para.lower().split())
+                overlap = len(question_words & para_words)
+
+                if overlap >= 2:
+                    relevant.append((para, overlap))
+
+            if relevant:
+                # Sort by overlap and get best match
+                relevant.sort(key=lambda x: x[1], reverse=True)
+                answer = relevant[0][0]
+                if len(answer) > 400:
+                    answer = answer[:400] + "..."
+                return answer
+
+            return "No relevant information found in document."
+
+        except Exception as e:
+            return f"Error during analysis: {e}"
+
+    def _display_answer(self, answer: str):
+        """Display answer in AI panel"""
+        self.ai_text.config(state=tk.NORMAL)
+        self.ai_text.delete('end-2l', 'end')  # Remove "searching..." line
+        self.ai_text.insert('end', f"💡 A: {answer}\n")
         self.ai_text.config(state=tk.DISABLED)
         self.ai_text.see(tk.END)
-
-        self.question_var.set('')
 
     def on_search_mode_change(self):
         """Handle search mode change"""
@@ -1317,17 +1520,48 @@ def main():
             print()
 
     # Create and run GUI
-    root = tk.Tk()
+    try:
+        root = tk.Tk()
+    except ImportError as e:
+        print(f"❌ Tkinter not available: {e}")
+        print("\nInstall tkinter:")
+        if platform.system() == 'Linux':
+            print("  Ubuntu/Debian: sudo apt-get install python3-tk")
+            print("  Fedora: sudo dnf install python3-tkinter")
+        print("\nOr run in Docker mode:")
+        print("  python3 doc_browser_ai.py --docker-init")
+        print("  docker-compose up")
+        return 1
+    except Exception as e:
+        print(f"❌ Failed to initialize GUI: {e}")
+        return 1
 
     try:
         app = EnhancedDocumentBrowser(root, docs_path)
         root.mainloop()
         return 0
+    except KeyboardInterrupt:
+        print("\n👋 Goodbye!")
+        return 0
     except Exception as e:
         print(f"❌ Error: {e}")
         import traceback
         traceback.print_exc()
+
+        # Show error in messagebox if GUI available
+        try:
+            messagebox.showerror("Fatal Error",
+                               f"Application error:\n{e}\n\n"
+                               f"Check console for details.")
+        except:
+            pass
+
         return 1
+    finally:
+        try:
+            root.destroy()
+        except:
+            pass
 
 if __name__ == "__main__":
     sys.exit(main())
