@@ -199,18 +199,34 @@ class DependencyManager:
             if not required:
                 return False
 
-            print(f"📦 Installing {package_name}...")
+            # Try regular pip first (silent)
             try:
                 subprocess.check_call(
                     [sys.executable, '-m', 'pip', 'install', package_name, '--quiet'],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL
                 )
-                print(f"✅ Installed {package_name}")
                 return True
             except subprocess.CalledProcessError:
-                print(f"❌ Failed to install {package_name}")
-                return False
+                # Try with --break-system-packages
+                try:
+                    subprocess.check_call(
+                        [sys.executable, '-m', 'pip', 'install', package_name, '--break-system-packages', '--quiet'],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL
+                    )
+                    return True
+                except subprocess.CalledProcessError:
+                    # Last resort: try with user install
+                    try:
+                        subprocess.check_call(
+                            [sys.executable, '-m', 'pip', 'install', '--user', package_name, '--quiet'],
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL
+                        )
+                        return True
+                    except subprocess.CalledProcessError:
+                        return False
 
     @classmethod
     def setup_environment(cls, enable_ai: bool = True) -> Dict[str, bool]:
@@ -219,20 +235,34 @@ class DependencyManager:
 
         print("🚀 Setting up document browser environment...")
 
+        total_deps = len(cls.CORE_DEPS) + (len(cls.AI_DEPS) if enable_ai else 0) + len(cls.OPTIONAL_DEPS)
+        current = 0
+
         # Install core dependencies
         for pkg, imp in cls.CORE_DEPS:
-            status[pkg] = cls.check_and_install(pkg, imp, required=True)
+            current += 1
+            print(f"   [{current}/{total_deps}] Checking {pkg}...", end=' ', flush=True)
+            result = cls.check_and_install(pkg, imp, required=True)
+            status[pkg] = result
+            print("✅" if result else "⏭️")
 
         # Install AI dependencies if enabled
         if enable_ai:
-            print("🧠 Setting up AI acceleration...")
+            print("\n🧠 Setting up AI acceleration...")
             for pkg, imp in cls.AI_DEPS:
-                status[pkg] = cls.check_and_install(pkg, imp, required=False)
+                current += 1
+                print(f"   [{current}/{total_deps}] Checking {pkg}...", end=' ', flush=True)
+                result = cls.check_and_install(pkg, imp, required=False)
+                status[pkg] = result
+                print("✅" if result else "⏭️")
 
-        # Optional dependencies
+        # Optional dependencies (silent)
         for pkg, imp in cls.OPTIONAL_DEPS:
-            status[pkg] = cls.check_and_install(pkg, imp, required=False)
+            current += 1
+            result = cls.check_and_install(pkg, imp, required=False)
+            status[pkg] = result
 
+        print(f"\n✅ Environment ready ({sum(1 for v in status.values() if v)}/{len(status)} packages available)\n")
         return status
 
 # ============================================================================
