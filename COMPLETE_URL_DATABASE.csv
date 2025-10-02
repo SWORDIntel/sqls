@@ -1,0 +1,103 @@
+Type,URL/Domain,Database,Purpose,Status,Email_Contact,Security_Notes
+Website,webhosting2u.com/enoprint,webhost_wp_enoprint,E-commerce WooCommerce store,Active,webdesign@enovation.my,HTTPS - Secure
+Website,www.mssa.org.my,hosting1_mssa,MSSA corporate website,Active,corporate@mssa.org.my,HTTP - Needs SSL
+Website,col.com.my,hosting3_col,COL WordPress site,Active,admin@col.com.my,HTTP - Needs SSL
+Email,host@enovation.my,webhost_bill,BoxBilling primary admin,Active,N/A,Admin access
+Email,webdesign@enovation.my,webhost_wp_enoprint,WordPress admin,Active,N/A,Admin access
+Email,billing@enovation.my,webhost_bill,Payment gateway contact,Active,N/A,Financial contact
+Email,desmondkhoocs@hotmail.com,hosting3_col,COL WordPress admin,Active,N/A,Admin access
+Email,eang_cool@yahoo.com,webhost_bill,Client account,Active,N/A,Client
+Email,eang@enovation.my,webhost_bill,Client account,Active,N/A,Client
+Email,admin@col.com.my,N/A,COL admin,Unknown,N/A,Admin email
+Email,info@col.com.my,N/A,COL general info,Unknown,N/A,Info
+Email,sales@col.com.my,N/A,COL sales,Unknown,N/A,Sales
+Email,salesjb@col.com.my,N/A,COL sales Johor,Unknown,N/A,Sales
+Email,shutters@col.com.my,N/A,COL products,Unknown,N/A,Sales
+Email,nshutters@col.com.my,N/A,COL products alt,Unknown,N/A,Sales
+Email,projects@col.com.my,N/A,COL projects,Unknown,N/A,Projects
+Email,colmarketing@col.com.my,N/A,COL marketing,Unknown,N/A,Marketing
+Domain,mysticker4u.com,webhost_bill,Registered domain,EXPIRED (2023-08-04),eang_cool@yahoo.com,⚠️ RENEWAL REQUIRED
+Website,www.seb.net.my,hosting1_mssa,Seremban Engineering,Active,enquiry@seb.net.my,Unknown
+Website,www.eversendai.com,hosting1_mssa,Eversendai Energia,Active,eversendai@eversendai.com,HTTP - Needs SSL
+Website,www.lmcengineering.com.my,hosting1_mssa,LMC Engineering,Active,admin@lmcengineering.com.my,HTTP - Needs SSL
+Website,www.pp-eng.com.my,hosting1_mssa,Principle Perspective,Active,info@pp-eng.com.my,Unknown
+Website,www.muhibbahsi.com,hosting1_mssa,Muhibbah Steel,Active,admin.msi@muhibbah.com.my,HTTP - Needs SSL
+Website,www.tsg.com.my,hosting1_mssa,Tuck Sin Engineering,Active,yhteow@tsg.com.my,HTTPS - Secure
+Website,www.sediabena.com,hosting1_mssa,Sedia Bena Builders,Active,sbsb@sediabena.com,HTTP - Needs SSL
+Website,www.vswsb.com.my,hosting1_mssa,Vantage Steel Works,Active,contact-us@vswsb.com.my,Unknown
+Website,testing.com,hosting1_mssa,AME Engineering (test),Active,vincent@ame-engi.com.my,Test domain
+Email,vincent@ame-engi.com.my,hosting1_mssa,AME Engineering,Active,N/A,Corporate
+Email,enquiry@seb.net.my,hosting1_mssa,Seremban Engineering,Active,N/A,Corporate
+Email,eversendai@eversendai.com,hosting1_mssa,Eversendai,Active,N/A,Corporate
+Email,admin@lmcengineering.com.my,hosting1_mssa,LMC Engineering,Active,N/A,Corporate
+Email,info@pp-eng.com.my,hosting1_mssa,Principle Perspective,Active,N/A,Corporate
+Email,admin.msi@muhibbah.com.my,hosting1_mssa,Muhibbah Steel,Active,N/A,Corporate
+Email,yhteow@tsg.com.my,hosting1_mssa,Tuck Sin Engineering,Active,N/A,Corporate
+Email,sbsb@sediabena.com,hosting1_mssa,Sedia Bena,Active,N/A,Corporate
+Email,contact-us@vswsb.com.my,hosting1_mssa,Vantage Steel,Active,N/A,Corporate
+Email,info@chonglek.com,hosting1_mssa,Chong Lek Engineering,Active,N/A,Corporate
+Email,cakeh@stam.com.my,hosting1_mssa,STAM Engineering,Active,N/A,Corporate
+Email,info@oue.com.my,hosting1_mssa,One Union Engineering,Active,N/A,Corporate
+Email,petalaunik@gmail.com,hosting1_mssa,Petala Unik,Active,N/A,Corporate
+Email,kianann1@gmail.com,hosting1_mssa,Max-Allied Construction,Active,N/A,Corporate
+Email,yonghiokwong@gmail.com,hosting1_mssa,Max-Allied (alt),Active,N/A,Corporate
+Email,cheekong@cheekong.com,hosting1_mssa,Chee Kong Engineering,Active,N/A,Corporate
+Email,nadia@m10builders.com,hosting1_mssa,M-10 Builders,Active,N/A,Corporate
+Social,https://www.facebook.com/Infrastructure-Vietnam-274241126582944/,hosting1_mssa,Infrastructure Vietnam FB,Active,N/A,External
+Social,https://www.linkedin.com/showcase/infrastructure-vietnam/,hosting1_mssa,Infrastructure Vietnam LinkedIn,Active,N/A,External
+Social,https://www.facebook.com/share/p/Vd2Fx3sHRjgWNXEG/,hosting1_mssa,SiKAS 2024 event,Active,N/A,External
+Website,infrastructurevietnam.com,hosting1_mssa,Conference website,Active,Conference@confexhub.com,HTTP - Needs SSL
+Website,infrastructurevietnam.com/member/edit_profile,hosting1_mssa,Event registration,Active,conference@confexhub.com,HTTP - Needs SSL
+Email,Conference@confexhub.com,hosting1_mssa,Conference contact,Active,N/A,Event organizer
+Email,conference@confexhub.com,hosting1_mssa,Conference contact (alt),Active,N/A,Event organizer
+Email,sikas2024@gmail.com,hosting1_mssa,SiKAS 2024 event,Active,N/A,Event email
+Email,lim.eu.shawn@gmail.com,hosting1_mssa,Mr. Lim (engineer),Active,N/A,Personal
+Email,shahir_liew@petronas.com.my,hosting1_mssa,Prof Dr Shahir,Active,N/A,Corporate
+Email,toloue.iraj@gmail.com,hosting1_mssa,UTP researcher,Active,N/A,Personal
+Email,corporate@mssa.org.my,hosting1_mssa,MSSA corporate,Active,N/A,Corporate
+Email,resources@mssa.org.my,hosting1_mssa,MSSA resources,Active,N/A,Corporate
+YouTube,https://www.youtube.com/embed/cRR9YZKnCGs,hosting3_dzm,Low rail folding screen,Active,N/A,Product demo
+YouTube,https://youtu.be/QvuzUQ5mMm4,hosting3_dzm,Rolling screen,Active,N/A,Product demo
+YouTube,https://www.youtube.com/embed/JGwWNGJdvx8,hosting3_dzm,Product demo,Active,N/A,Product demo
+YouTube,https://www.youtube.com/embed/papuvlVeZg8,hosting3_dzm,Product demo,Active,N/A,Product demo
+YouTube,https://www.youtube.com/embed/9D7KQFF76Lk,hosting3_dzm,Product demo,Active,N/A,Product demo
+PDF,./assets/AM-850SH-AmView-15.pdf,hosting3_col2,Product brochure,Active,N/A,1.1MB
+PDF,./assets/PICA-DIV12E4-8.pdf,hosting3_col2,Product brochure,Active,N/A,557KB
+PDF,./assets/PICA-DI36A.pdf,hosting3_col2,Product brochure,Active,N/A,387KB
+PDF,./assets/Reply_Form-1.pdf,hosting3_col2,Reply form,Active,N/A,448KB
+PDF,./assets/MT-08022017_FINAL_LO_-1.pdf,hosting3_dzm,Technical doc,Active,N/A,1.5MB
+PDF,./assets/MX-12012017_FINAL-FA-RE_LO_.pdf,hosting3_dzm,Technical doc,Active,N/A,11.9MB
+PDF,./assets/Brochure-GD-GDS-W_FA-HR.pdf.pdf,hosting3_dzm,Brochure,Active,N/A,7.7MB
+PDF,./assets/Genius-GPT-catalogue.pdf,hosting3_dzm,Product catalog,Active,N/A,1.6MB
+PDF,./assets/Brochure-GKS-W_FA2.pdf,hosting3_dzm,Brochure,Active,N/A,7.9MB
+PDF,./assets/Genius-GPC-catalogue-2015.pdf,hosting3_dzm,Product catalog 2015,Active,N/A,2.5MB
+PDF,./assets/C67A-Genius-MT-Approval-Letter-R0.pdf,hosting3_dzm,Approval letter,Active,N/A,174KB
+PDF,./assets/C67B-Genius-MX-Approval-Letter-R0.pdf,hosting3_dzm,Approval letter,Active,N/A,158KB
+API,/billing/api/guest/staff/login,webhost_bill,Staff login endpoint,Active,N/A,POST
+API,/billing/api/guest/client/login,webhost_bill,Client login endpoint,Active,N/A,POST
+API,/billing/api/guest/servicedomain/check,webhost_bill,Domain availability,Active,N/A,GET
+API,/billing/api/guest/servicedomain/pricing,webhost_bill,Domain pricing,Active,N/A,GET
+API,/billing/api/guest/cart/add_item,webhost_bill,Add to cart,Active,N/A,POST
+API,/billing/api/client/cart/checkout,webhost_bill,Checkout,Active,N/A,POST
+API,/billing/api/admin/client/create,webhost_bill,Create client,Active,N/A,POST - Admin only
+API,/billing/api/admin/currency/update,webhost_bill,Update currency,Active,N/A,POST - Admin only
+API,/billing/api/admin/system/update_params,webhost_bill,System config,Active,N/A,POST - Admin only
+API,/billing/api/admin/servicedomain/tld_update,webhost_bill,Update TLD,Active,N/A,POST - Admin only
+API,/billing/api/admin/invoice/gateway_update,webhost_bill,Gateway config,Active,N/A,POST - Admin only
+API,/wp-json/wc/v3/products,webhost_wp_enoprint,WC Products,Active,N/A,GET/POST - Auth required
+API,/wp-json/wc/v3/orders,webhost_wp_enoprint,WC Orders,Active,N/A,GET/POST - Auth required
+API,/wp-json/wc/v3/customers,webhost_wp_enoprint,WC Customers,Active,N/A,GET/POST - Auth required
+API,/wp-json/wc/store/cart,webhost_wp_enoprint,WC Cart,Active,N/A,GET/POST
+Spam,https://www.scae.it/wp-content/,hosting1_mssa,Replica watch spam,MALICIOUS,N/A,⚠️ REMOVE IMMEDIATELY
+Spam,https://www.lineacomoda.com/linea.html,hosting1_mssa,Replica watch spam,MALICIOUS,N/A,⚠️ REMOVE IMMEDIATELY
+Spam,https://www.counterfeitrolex.uk.com/,hosting1_mssa,Replica watch spam,MALICIOUS,N/A,⚠️ REMOVE IMMEDIATELY
+System,h6qLkiz4@9fauuqVy.com,webhost_bill,Cron job account,Active,N/A,System generated
+System,info@yourdomain.com,webhost_bill,Default support template,Template,N/A,Not configured
+System,aku@yopmail.com,hosting3_dzm,Test contact,Test,N/A,Test account
+External,https://en.wikipedia.org,hosting1_mssa,Wikipedia reference,Active,N/A,External reference
+External,revolution.themepunch.com,webhost_wp_enoprint,RevSlider plugin,Active,N/A,Plugin website
+External,wordpress.org,hosting3_col,WordPress core,Active,N/A,Core platform
+Bank,Maybank Berhad Acc: 512763603141,webhost_bill,Payment collection,Active,billing@enovation.my,Enovation Solution
+Government,www.mida.gov.my,hosting1_mssa,MIDA website,Active,services@mida.gov.my,Government
+Financial,www.midf.com.my,hosting1_mssa,MIDF website,Active,inquiry-feedback@midf.com.my,Financial institution
+Shortlink,https://tinyurl.com/RegisterSiKAS2024,hosting1_mssa,SiKAS 2024 registration,Event,sikas2024@gmail.com,Event registration

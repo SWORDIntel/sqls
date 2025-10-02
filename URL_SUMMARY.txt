@@ -1,0 +1,212 @@
+================================================================================
+                    WEBSITE URLs & EMAIL ADDRESSES SUMMARY
+                          Database: All SQL Files
+                          Date: 2025-10-02
+================================================================================
+
+PRIMARY BUSINESS WEBSITES
+================================================================================
+webhosting2u.com/enoprint              EnoPrint WooCommerce (HTTPS ✓)
+www.mssa.org.my                        MSSA Corporate Site (HTTP ⚠️)
+col.com.my                             COL Main Site (HTTP ⚠️)
+enovation.my                           Enovation Group (inferred)
+
+REGISTERED DOMAINS (BoxBilling)
+================================================================================
+mysticker4u.com                        Owner: Jojo Khoo (⚠️ EXPIRED 2023-08-04)
+
+PRIMARY EMAIL CONTACTS
+================================================================================
+host@enovation.my                      BoxBilling Admin
+webdesign@enovation.my                 WordPress/WooCommerce Admin
+billing@enovation.my                   Payment Gateway Contact
+desmondkhoocs@hotmail.com              COL WordPress Admin
+eang_cool@yahoo.com                    Client: Jojo Khoo
+eang@enovation.my                      Client: Eang Khoo
+
+COL COMPANY EMAILS
+================================================================================
+admin@col.com.my                       Admin
+info@col.com.my                        General Info
+sales@col.com.my                       Sales
+salesjb@col.com.my                     Sales Johor Bahru
+shutters@col.com.my                    Product Inquiries
+nshutters@col.com.my                   Product Inquiries (Alt)
+projects@col.com.my                    Project Inquiries
+colmarketing@col.com.my                Marketing
+upload@col.com.my                      File Uploads
+ftp@col.com.my                         FTP Access
+test@col.com.my                        Test Account
+
+MSSA EMAILS
+================================================================================
+corporate@mssa.org.my                  Corporate Contact
+resources@mssa.org.my                  Resources
+lim.eu.shawn@gmail.com                 Mr. Lim Eu Shawn (Engineer)
+shahir_liew@petronas.com.my            Prof. Dr. Mohd Shahir Liew
+toloue.iraj@gmail.com                  UTP Researcher
+
+PARTNER COMPANY WEBSITES
+================================================================================
+www.seb.net.my                         Seremban Engineering Berhad
+www.eversendai.com                     Eversendai Energia (HTTP ⚠️)
+www.lmcengineering.com.my              LMC Engineering (HTTP ⚠️)
+www.pp-eng.com.my                      Principle Perspective Engineering
+www.muhibbahsi.com                     Muhibbah Steel Industries (HTTP ⚠️)
+www.tsg.com.my                         Tuck Sin Engineering (HTTPS ✓)
+www.sediabena.com                      Sedia Bena Builders (HTTP ⚠️)
+www.vswsb.com.my                       Vantage Steel Works
+testing.com                            AME Engineering (test domain)
+
+PARTNER COMPANY EMAILS
+================================================================================
+vincent@ame-engi.com.my                AME Engineering
+enquiry@seb.net.my                     Seremban Engineering
+eversendai@eversendai.com              Eversendai Energia
+admin@lmcengineering.com.my            LMC Engineering
+info@pp-eng.com.my                     Principle Perspective
+admin.msi@muhibbah.com.my              Muhibbah Steel
+yhteow@tsg.com.my                      Tuck Sin Engineering
+sbsb@sediabena.com                     Sedia Bena Builders
+contact-us@vswsb.com.my                Vantage Steel Works
+info@chonglek.com                      Chong Lek Engineering
+cakeh@stam.com.my                      STAM Engineering
+info@oue.com.my                        One Union Engineering
+petalaunik@gmail.com                   Petala Unik
+kianann1@gmail.com                     Max-Allied Construction
+yonghiokwong@gmail.com                 Max-Allied (Alt)
+cheekong@cheekong.com                  Chee Kong Engineering
+nadia@m10builders.com                  M-10 Builders
+
+EVENT WEBSITES
+================================================================================
+infrastructurevietnam.com              Infrastructure Vietnam 2019 (HTTP ⚠️)
+infrastructurevietnam.com/member/edit_profile  Registration page
+https://tinyurl.com/RegisterSiKAS2024  SiKAS 2024 Registration
+
+EVENT CONTACT EMAILS
+================================================================================
+Conference@confexhub.com               Infrastructure Vietnam
+conference@confexhub.com               Infrastructure Vietnam (alt)
+sikas2024@gmail.com                    SiKAS 2024 Event
+
+YOUTUBE VIDEO LINKS
+================================================================================
+https://www.youtube.com/embed/cRR9YZKnCGs     Low rail folding screen
+https://youtu.be/QvuzUQ5mMm4                  Rolling screen
+https://www.youtube.com/embed/JGwWNGJdvx8     Product demo
+https://www.youtube.com/embed/papuvlVeZg8     Product demo
+https://www.youtube.com/embed/9D7KQFF76Lk     Product demo
+
+SOCIAL MEDIA LINKS
+================================================================================
+Facebook:
+  https://www.facebook.com/Infrastructure-Vietnam-274241126582944/
+  https://www.facebook.com/share/p/Vd2Fx3sHRjgWNXEG/?mibextid=qi2Omg
+
+LinkedIn:
+  https://www.linkedin.com/showcase/infrastructure-vietnam/
+
+API ENDPOINTS (BoxBilling)
+================================================================================
+/billing/api/guest/staff/login         POST - Staff login
+/billing/api/guest/client/login        POST - Client login
+/billing/api/guest/servicedomain/check GET - Domain availability
+/billing/api/guest/servicedomain/pricing GET - Domain pricing
+/billing/api/guest/cart/add_item       POST - Add to cart
+/billing/api/client/cart/checkout      POST - Checkout
+/billing/api/admin/client/create       POST - Create client (Admin)
+/billing/api/admin/currency/update     POST - Update currency (Admin)
+/billing/api/admin/system/update_params POST - System config (Admin)
+/billing/api/admin/servicedomain/tld_update POST - TLD update (Admin)
+/billing/api/admin/invoice/gateway_update POST - Gateway config (Admin)
+/billing/api/admin/filemanager/get_list GET - File list (Admin)
+/billing/api/admin/order/delete        DELETE - Delete order (Admin)
+
+API ENDPOINTS (WooCommerce)
+================================================================================
+/wp-json/wc/v3/products                GET/POST - Products
+/wp-json/wc/v3/orders                  GET/POST - Orders
+/wp-json/wc/v3/customers               GET/POST - Customers
+/wp-json/wc/v3/coupons                 GET/POST - Coupons
+/wp-json/wc/store/cart                 GET - Cart
+/wp-json/wc/store/cart/add-item        POST - Add to cart
+/wp-json/wc-analytics/reports/orders   GET - Analytics
+
+API ENDPOINTS (WordPress)
+================================================================================
+/wp-json/wp/v2/posts                   GET/POST - Posts
+/wp-json/wp/v2/pages                   GET/POST - Pages
+/wp-json/wp/v2/media                   GET/POST - Media
+/wp-json/wp/v2/comments                GET/POST - Comments
+
+WORDPRESS ADMIN PANELS
+================================================================================
+col.com.my/wp-admin                    COL WordPress Dashboard
+webhosting2u.com/enoprint/wp-admin     EnoPrint WooCommerce Dashboard
+col.com.my/wp-login.php                COL Login Page
+mail.col.com.my/admin/                 Email Admin
+
+PAYMENT INFORMATION
+================================================================================
+Bank Name:        Maybank Berhad
+Account Name:     Enovation Solution
+Account Number:   512763603141
+Contact Email:    billing@enovation.my
+Currency:         MYR (Malaysian Ringgit)
+
+GOVERNMENT & INSTITUTIONAL
+================================================================================
+www.mida.gov.my                        Malaysian Industrial Development Authority
+services@mida.gov.my                   MIDA Services
+www.midf.com.my                        Malaysian Industrial Development Finance
+inquiry-feedback@midf.com.my           MIDF Inquiries
+
+MALICIOUS URLS (REMOVE IMMEDIATELY!)
+================================================================================
+⚠️ https://www.scae.it/wp-content/
+⚠️ https://www.lineacomoda.com/linea.html
+⚠️ https://www.counterfeitrolex.uk.com/
+
+Location:     hosting1_mssa database (activity, events tables)
+Type:         Replica watch spam
+Action:       DELETE from database content
+
+SYSTEM EMAILS (Internal Use)
+================================================================================
+h6qLkiz4@9fauuqVy.com                  BoxBilling Cron Job
+info@yourdomain.com                    Template Default (unconfigured)
+aku@yopmail.com                        Test Form Submission
+
+STATISTICS
+================================================================================
+Total Websites:         20+
+Total Email Addresses:  55+
+Total API Endpoints:    25+
+Total YouTube Videos:   5
+Total PDF Documents:    12
+Spam URLs Found:        3 (⚠️ CRITICAL)
+Expired Domains:        1 (mysticker4u.com)
+HTTP Sites (No SSL):    7 (⚠️ NEEDS SSL)
+HTTPS Sites:            2
+
+CRITICAL ACTIONS REQUIRED
+================================================================================
+1. RENEW mysticker4u.com (EXPIRED!)
+2. REMOVE 3 spam URLs from hosting1_mssa
+3. INSTALL SSL certificates on 7 HTTP sites
+4. CLEAN spam comments from webhost_wp_enoprint
+5. VERIFY all partner websites are still active
+6. AUDIT email addresses for validity
+
+CONTACT PRIORITY
+================================================================================
+Primary Technical:    host@enovation.my
+Primary Sales (COL):  sales@col.com.my
+Primary Info (COL):   info@col.com.my
+Primary Corporate:    corporate@mssa.org.my
+Billing:              billing@enovation.my
+
+================================================================================
+                              END OF SUMMARY
+================================================================================
